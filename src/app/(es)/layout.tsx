@@ -5,7 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Encabezado, Pie } from "@/components/Marco";
 import "../globals.css";
 
-const descripcion = `Traslados a Ezeiza, Aeroparque y viajes de media distancia desde CABA y Gran Buenos Aires. Cotizá al instante y reservá por WhatsApp.`;
+const descripcion = `Traslados a Ezeiza, Aeroparque y viajes de media distancia desde CABA y Gran Buenos Aires. Cotizá ahora y reservá por WhatsApp.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(sitio.url),

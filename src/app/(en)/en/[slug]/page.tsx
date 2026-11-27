@@ -7,7 +7,7 @@ import { sitio } from "@/config/sitio";
 import { Cotizador } from "@/components/Cotizador";
 import { Chofer, Preguntas, Tarifas, ViajesSeguros } from "@/components/Bloques";
 import { aFrecuente, frecuentesEn, precioReferencia } from "@/lib/frecuentes";
-import { formatoDuracion, formatoPrecio, formatoUSD, precioUSDPorKm } from "@/lib/cotizar";
+import { formatoPrecio, formatoUSD, precioUSDPorKm } from "@/lib/cotizar";
 import { JsonLd, jsonLdFaq } from "@/lib/seo";
 
 // Solo existen las rutas de config/rutas-en.ts; cualquier otra da 404.
@@ -55,7 +55,7 @@ export default async function PaginaRutaEn({ params }: PageProps<"/en/[slug]">) 
             "@type": "Offer",
             priceCurrency: "ARS",
             price: precio,
-            description: "Reference fare, tolls included, confirmed when you book",
+            description: "Starting price from the city, tolls included, confirmed when you book",
           },
         }}
       />
@@ -84,7 +84,7 @@ export default async function PaginaRutaEn({ params }: PageProps<"/en/[slug]">) 
           </h1>
           <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
             <div>
-              <dt className="text-sm text-apagado">{fijo ? "Fare approx." : "From approx."}</dt>
+              <dt className="text-sm text-apagado">From</dt>
               <dd className="whitespace-nowrap text-xl font-extrabold sm:text-2xl">
                 {formatoPrecio(precio, "en")}
                 <span className="block text-base font-semibold text-apagado">or {formatoUSD(usd)}</span>
@@ -93,16 +93,17 @@ export default async function PaginaRutaEn({ params }: PageProps<"/en/[slug]">) 
             {!es.sinDistancia && (
               <>
                 <div>
-                  <dt className="text-sm text-apagado">Distance</dt>
+                  <dt className="text-sm text-apagado">{es.origen ? "Distance" : "Distance from the city"}</dt>
                   <dd className="whitespace-nowrap text-xl font-extrabold sm:text-2xl">{es.km} km</dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-apagado">Drive</dt>
-                  <dd className="whitespace-nowrap text-xl font-extrabold sm:text-2xl">{formatoDuracion(es.minutos)}</dd>
                 </div>
               </>
             )}
           </dl>
+          <p className="mt-2 text-sm text-apagado">
+            {es.origen
+              ? "Approximate price between airports, tolls included."
+              : "Approximate starting price from the City of Buenos Aires, tolls included. For your exact address, use the quote form."}
+          </p>
           <div className="mt-6 hidden max-w-md space-y-3 text-[17px] leading-relaxed text-apagado lg:block">
             {r.intro.map((p) => (
               <p key={p}>{p}</p>

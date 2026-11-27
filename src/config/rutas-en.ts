@@ -1,5 +1,5 @@
 // Páginas en inglés (/en/...) para pasajeros que llegan del exterior.
-// Reusan punto, km, minutos, tarifa y origen de la página en español (esSlug) y suman textos propios.
+// Reusan punto, km, tarifa y origen de la página en español (esSlug) y suman textos propios.
 // ⚠️ Datos confirmados por Julian (2026-11-15): pago en dólares a US$1 por km. No prometer chofer que hable inglés.
 
 import { rutas, type Ruta } from "./rutas";
@@ -27,7 +27,7 @@ export const rutasEn: RutaEn[] = [
     destino: "Ezeiza Airport (EZE)",
     title: "Ezeiza Airport Transfer to Buenos Aires City",
     description:
-      "Private transfer between Ezeiza Airport (EZE) and Buenos Aires. Fixed fare from the city, tolls included, up to 4 passengers, free waiting if your flight is late.",
+      "Private transfer between Ezeiza Airport (EZE) and Buenos Aires. Get a quote now: tolls included, up to 4 passengers, free waiting if your flight is late.",
     intro: [
       "We pick you up at arrivals in Ezeiza and drive you straight to your hotel or apartment, or from your address to the right terminal for your flight. The car is just for you: up to 4 passengers with luggage, no shared shuttle and no stops for other people.",
       "Trips between Ezeiza and the City of Buenos Aires have a fixed reference fare with tolls included. From Greater Buenos Aires the price is per kilometer. You can pay in pesos or in US dollars.",
@@ -67,7 +67,7 @@ export const rutasEn: RutaEn[] = [
     destino: "Aeroparque (AEP)",
     title: "Aeroparque Airport Transfer in Buenos Aires",
     description:
-      "Private transfer to and from Aeroparque (AEP), the domestic airport of Buenos Aires. Fixed fare from the city, tolls included, up to 4 passengers.",
+      "Private transfer to and from Aeroparque (AEP), the domestic airport of Buenos Aires. Get a quote now: tolls included, up to 4 passengers.",
     intro: [
       "Aeroparque Jorge Newbery is the airport for domestic flights (Iguazú, Bariloche, Mendoza, Salta, El Calafate) and some regional ones. It sits by the river, close to Palermo.",
       "Trips between Aeroparque and the City of Buenos Aires have a fixed reference fare with tolls included. You book here in a minute and we confirm the price, driver and car on WhatsApp.",
@@ -100,7 +100,7 @@ export const rutasEn: RutaEn[] = [
       `Transfer between Ezeiza (EZE) and Aeroparque (AEP) for connecting flights. Up to 4 passengers with luggage, ARS 80,000 (about ${usdEzeiza}), tolls included.`,
     intro: [
       "Most international flights land in Ezeiza and most domestic flights leave from Aeroparque, so a connection in Buenos Aires usually means crossing the city. We wait for you with your flight time and drive straight to the other airport.",
-      "It's about 40 km: between 40 minutes and an hour with normal traffic. The price is per car, so up to 4 passengers with their bags travel for the same fare.",
+      "It's about 40 km, depending on the direction. The price is per car, so up to 4 passengers with their bags travel for the same fare.",
       "If your first flight is late, we follow the arrival time and the waiting is free.",
     ],
     faqs: [
@@ -112,7 +112,7 @@ export const rutasEn: RutaEn[] = [
       {
         pregunta: "How much time should I leave between flights?",
         respuesta:
-          "Add the time for immigration and baggage at the arrival airport, about an hour of driving, and the check-in time your airline asks for at the other airport. If the connection is tight, tell us and we leave as soon as you have your bags.",
+          "Add the time for immigration and baggage at the arrival airport, the drive between airports (traffic varies a lot), and the check-in time your airline asks for at the other airport. If the connection is tight, tell us and we leave as soon as you have your bags.",
       },
       {
         pregunta: "Can we stop at a hotel on the way?",

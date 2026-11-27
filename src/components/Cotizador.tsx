@@ -4,7 +4,6 @@ import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { sitio } from "@/config/sitio";
 import {
   cotizar,
-  formatoDuracion,
   formatoPrecio,
   formatoUSD,
   type Aeropuerto,
@@ -137,7 +136,7 @@ const TX = {
   },
 };
 
-type Recorrido = { km: number; minutos: number; coords: [number, number][] };
+type Recorrido = { km: number; coords: [number, number][] };
 type Paso = "form" | "cargando" | "resultado" | "enviado";
 
 const CLAVE_ULTIMO = "saverio:ultimo-viaje";
@@ -482,7 +481,7 @@ export function Cotizador({
             <div className="flex flex-wrap items-end justify-between gap-x-3">
               <span className="text-4xl font-extrabold tracking-tight">{formatoPrecio(cotizacion.precio, idioma)}</span>
               <span className="whitespace-nowrap pb-1 text-sm text-taxi-texto">
-                {Math.round(recorrido.km)} km · {formatoDuracion(recorrido.minutos)}
+                {Math.round(recorrido.km)} km
               </span>
             </div>
             <p className="text-sm text-taxi-texto">

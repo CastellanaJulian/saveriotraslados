@@ -6,7 +6,7 @@ import { sitio } from "@/config/sitio";
 import { Cotizador } from "@/components/Cotizador";
 import { Chofer, Preguntas, Resenas, Tarifas, ViajesSeguros } from "@/components/Bloques";
 import { aFrecuente, frecuentes, precioReferencia } from "@/lib/frecuentes";
-import { formatoDuracion, formatoPrecio } from "@/lib/cotizar";
+import { formatoPrecio } from "@/lib/cotizar";
 import { JsonLd, jsonLdFaq } from "@/lib/seo";
 import { rutaEnDe } from "@/config/rutas-en";
 
@@ -39,7 +39,7 @@ export default async function PaginaRuta({ params }: PageProps<"/traslados/[slug
   const r = rutaPorSlug((await params).slug);
   if (!r) notFound();
 
-  const { precio, fijo } = precioReferencia(r);
+  const { precio } = precioReferencia(r);
   const url = `${sitio.url}/traslados/${r.slug}`;
 
   return (
@@ -57,9 +57,8 @@ export default async function PaginaRuta({ params }: PageProps<"/traslados/[slug
             priceCurrency: "ARS",
             price: precio,
             description: r.origen
-              ? "Tarifa de referencia entre aeropuertos, peajes incluidos, sujeta a confirmación"
-              : fijo
-                ? "Tarifa de referencia desde CABA, peajes incluidos, sujeta a confirmación" : `Precio aproximado desde ${sitio.zonaCompleta}, peajes incluidos, sujeto a confirmación`,
+              ? "Precio desde, entre aeropuertos, peajes incluidos, sujeto a confirmación"
+              : "Precio desde, saliendo de CABA, peajes incluidos, sujeto a confirmación",
           },
         }}
       />
@@ -88,22 +87,24 @@ export default async function PaginaRuta({ params }: PageProps<"/traslados/[slug
           </h1>
           <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
             <div>
-              <dt className="text-sm text-apagado">{fijo ? "Tarifa aprox." : "Desde aprox."}</dt>
+              <dt className="text-sm text-apagado">Desde</dt>
               <dd className="whitespace-nowrap text-xl font-extrabold sm:text-2xl">{formatoPrecio(precio)}</dd>
             </div>
             {!r.sinDistancia && (
               <>
                 <div>
-                  <dt className="text-sm text-apagado">Distancia</dt>
+                  <dt className="text-sm text-apagado">{r.origen ? "Distancia" : "Distancia desde CABA"}</dt>
                   <dd className="whitespace-nowrap text-xl font-extrabold sm:text-2xl">{r.km} km</dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-apagado">Viaje</dt>
-                  <dd className="whitespace-nowrap text-xl font-extrabold sm:text-2xl">{formatoDuracion(r.minutos)}</dd>
                 </div>
               </>
             )}
           </dl>
+          {/* Precio de referencia: valor "desde", saliendo de CABA (Julian, 2026-11-27). */}
+          <p className="mt-2 text-sm text-apagado">
+            {r.origen
+              ? "Precio aproximado entre aeropuertos, con peajes incluidos."
+              : "Precio aproximado saliendo de CABA, con peajes incluidos. Para tu dirección exacta, usá el cotizador."}
+          </p>
           <div className="mt-6 hidden max-w-md space-y-3 text-[17px] leading-relaxed text-apagado lg:block">
             {r.intro.map((p) => (
               <p key={p}>{p}</p>

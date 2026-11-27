@@ -1,5 +1,6 @@
 // Tarifas del cotizador. Valores en pesos argentinos.
 // Confirmado por Julian (2026-11-15): $1.500 por km, Ezeiza ↔ CABA $80.000, Aeroparque ↔ CABA $30.000.
+// Julian (2026-11-27): mínimo de $20.000 por viaje (no se suma: si el km da más, se cobra el km).
 
 export type Punto = { lat: number; lon: number };
 
@@ -10,8 +11,9 @@ export const tarifas = {
   // Dólar de referencia para pasar las tarifas fijas a dólares (Julian: "si el dólar está 1500").
   // Si cambia mucho, actualizar acá y se recalculan solos los precios en dólares.
   dolar: 1500,
-  // EJEMPLO: precio mínimo por viaje (para viajes muy cortos). Confirmar.
-  minimo: 15000,
+  // Mínimo por viaje: precio = máximo entre km × precioPorKm y el mínimo (Julian, 2026-11-27).
+  // No se suma al km. No aplica a las tarifas fijas (Ezeiza, Aeroparque).
+  minimo: 20000,
   // Regreso en vacío: Julian confirmó que NO se cobra (2026-11-15). Dejar en 1.
   // Desde `kmMediaDistancia` km, el precio por km se multiplica por `factorMediaDistancia`.
   kmMediaDistancia: 80,

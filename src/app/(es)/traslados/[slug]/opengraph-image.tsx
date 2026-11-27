@@ -2,9 +2,9 @@ import { ImageResponse } from "next/og";
 import { rutas, rutaPorSlug, tituloTraslado } from "@/config/rutas";
 import { sitio } from "@/config/sitio";
 import { precioReferencia } from "@/lib/frecuentes";
-import { formatoDuracion, formatoPrecio } from "@/lib/cotizar";
+import { formatoPrecio } from "@/lib/cotizar";
 
-// Imagen al compartir cada página de destino (WhatsApp, redes): destino, km, tiempo y precio.
+// Imagen al compartir cada página de destino (WhatsApp, redes): destino, km y precio desde CABA.
 export const alt = `Traslado con ${sitio.nombre}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export default async function Imagen({ params }: { params: Promise<{ slug: string }> }) {
   const r = rutaPorSlug((await params).slug)!;
-  const { precio, fijo } = precioReferencia(r);
+  const { precio } = precioReferencia(r);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#111" }}>
@@ -33,7 +33,7 @@ export default async function Imagen({ params }: { params: Promise<{ slug: strin
             {tituloTraslado(r)}
           </div>
           <div style={{ color: "#bdbdbd", fontSize: 40, marginTop: 34, display: "flex" }}>
-            {`${r.sinDistancia ? "Desde CABA" : `${r.km} km · ${formatoDuracion(r.minutos)}`} · ${fijo ? "" : "desde "}${formatoPrecio(precio)} aprox.`}
+            {`${r.sinDistancia ? "" : `${r.km} km · `}Desde ${formatoPrecio(precio)}${r.origen ? "" : " saliendo de CABA"}`}
           </div>
         </div>
       </div>

@@ -56,7 +56,7 @@ function redondear(n: number) {
   return Math.ceil(n / tarifas.redondeo) * tarifas.redondeo;
 }
 
-// Dólares por km (US$1/km), con el mismo mínimo que en pesos llevado a km.
+// Dólares por km (US$1/km), con el mismo mínimo que en pesos llevado a km ($20.000 → 14 km → US$14).
 export function precioUSDPorKm(km: number) {
   const minimoKm = tarifas.minimo / tarifas.precioPorKm;
   return Math.ceil(Math.max(km, minimoKm) * tarifas.precioPorKmUSD);
@@ -95,9 +95,9 @@ export function cotizar(opts: {
   }
 
   const factor = opts.km >= tarifas.kmMediaDistancia ? tarifas.factorMediaDistancia : 1;
-  const base = Math.max(opts.km * tarifas.precioPorKm * factor, tarifas.minimo);
+  const precio = Math.max(opts.km * tarifas.precioPorKm * factor, tarifas.minimo);
   return {
-    precio: redondear(base * recargo),
+    precio: redondear(precio * recargo),
     tipo: "km",
     nocturno,
     aeropuerto,
@@ -115,10 +115,3 @@ export function formatoUSD(n: number) {
   return `US$${n}`;
 }
 
-export function formatoDuracion(min: number) {
-  const m = Math.round(min);
-  if (m < 60) return `${m} min`;
-  const h = Math.floor(m / 60);
-  const r = m % 60;
-  return r ? `${h} h ${r} min` : `${h} h`;
-}

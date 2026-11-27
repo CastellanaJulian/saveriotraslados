@@ -7,7 +7,7 @@ import { faqsGenerales, JsonLd, jsonLdFaq } from "@/lib/seo";
 
 const titulo = "Tarifas de traslados en Buenos Aires";
 const descripcion =
-  "Precios aproximados desde CABA: Ezeiza $80.000, Aeroparque $30.000 y viajes a Pilar, Tigre, Luján, La Plata, Mar del Plata y Rosario. Peajes incluidos.";
+  "Precios desde, saliendo de CABA: Ezeiza $80.000, Aeroparque $30.000 y viajes a Pilar, Tigre, Luján, La Plata, Mar del Plata y Rosario. Peajes incluidos.";
 
 export const metadata: Metadata = {
   title: titulo,
@@ -48,7 +48,7 @@ export default function PaginaTarifas() {
             Tarifas aproximadas
           </h1>
           <p className="mt-4 text-[17px] text-apagado">
-            Desde CABA, con peajes incluidos y sujetas a confirmación. Para tu dirección exacta,{" "}
+            Precios desde, saliendo de CABA, con peajes incluidos y sujetos a confirmación. Para tu dirección exacta,{" "}
             <Link href="/" className="font-semibold text-tinta underline underline-offset-4">
               cotizá tu viaje
             </Link>

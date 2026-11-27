@@ -105,7 +105,7 @@ export function Tarifas({
   items,
   titulo = "Tarifas aproximadas",
   id = "tarifas",
-  nota = "Precios de referencia desde CABA con peajes incluidos, sujetos a confirmación.",
+  nota = "Precios desde, saliendo de CABA, con peajes incluidos y sujetos a confirmación.",
   verTodas = false,
 }: {
   items: Frecuente[];

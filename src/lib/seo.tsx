@@ -1,15 +1,17 @@
 import { sitio } from "@/config/sitio";
+import { tarifas } from "@/config/tarifas";
+
+const pesos = (n: number) => "$" + n.toLocaleString("es-AR");
 
 export const faqsGenerales = [
   {
     pregunta: "¿Cómo se calcula el precio?",
-    respuesta:
-      "Ezeiza y Aeroparque tienen una tarifa de referencia desde CABA. El resto de los viajes se calcula por kilómetro recorrido. Todos los precios incluyen peajes. El cotizador te da un precio aproximado y te lo confirmamos por WhatsApp antes del viaje.",
+    respuesta: `Ezeiza y Aeroparque tienen una tarifa de referencia desde CABA. El resto de los viajes se calcula a ${pesos(tarifas.precioPorKm)} por kilómetro recorrido, con un mínimo de ${pesos(tarifas.minimo)} por viaje. Todos los precios incluyen peajes. El cotizador te da un precio aproximado y te lo confirmamos por WhatsApp antes del viaje.`,
   },
   {
     pregunta: "¿Es un taxi o un remis?",
     respuesta:
-      "Es un taxi con licencia de la Ciudad de Buenos Aires y chofer profesional. Lo reservás con anticipación y te confirmamos el precio, el auto y la patente por WhatsApp.",
+      "Es un taxi con licencia de la Ciudad de Buenos Aires y chofer profesional, pero se usa como un remis: lo reservás con anticipación, sabés el precio aproximado antes de viajar y te confirmamos el auto y la patente por WhatsApp.",
   },
   {
     pregunta: "¿Cobran recargo de noche?",
@@ -120,8 +122,7 @@ export function JsonLd({ data }: { data: object }) {
 export const faqsEn = [
   {
     pregunta: "How is the price calculated?",
-    respuesta:
-      "Ezeiza and Aeroparque have a fixed reference fare to and from the City of Buenos Aires. Other trips are priced per kilometer: ARS 1,500 or US$1 per km. Tolls are always included. The quote is approximate and we confirm it on WhatsApp before the trip.",
+    respuesta: `Ezeiza and Aeroparque have a fixed reference fare to and from the City of Buenos Aires. Other trips are ARS ${tarifas.precioPorKm.toLocaleString("en-US")} or US$${tarifas.precioPorKmUSD} per km, with a minimum of ARS ${tarifas.minimo.toLocaleString("en-US")} per trip. Tolls are always included. The quote is approximate and we confirm it on WhatsApp before the trip.`,
   },
   {
     pregunta: "Can I pay in US dollars?",

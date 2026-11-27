@@ -1,5 +1,6 @@
 // Páginas por destino (SEO). Cada una genera /traslados/[slug].
-// km y minutos son aproximados desde el centro de CABA (medidos con OpenRouteService el 2026-11-16).
+// km aproximados desde el centro de CABA (medidos con OpenRouteService el 2026-11-16).
+// Sin tiempo de viaje (Julian, 2026-11-27): varía mucho con el tránsito y no se publica.
 
 import type { Punto } from "./tarifas";
 
@@ -10,11 +11,10 @@ export type Ruta = {
   // Origen fijo (ej. traslado entre aeropuertos). Si no está, el pasajero carga desde dónde sale.
   origen?: { nombre: string; punto: Punto };
   traslado?: string; // título si "Traslado a {destino}" no suena bien (ej. "Traslado al Aeropuerto de San Fernando")
-  // No mostrar km ni tiempo: el recorrido depende de dónde se busca al pasajero (ej. Aeroparque dentro de CABA).
+  // No mostrar km: el recorrido depende de dónde se busca al pasajero (ej. Aeroparque dentro de CABA).
   sinDistancia?: boolean;
   punto: Punto;
   km: number;
-  minutos: number;
   tarifaFijaId?: string; // si tiene precio fijo (ver tarifas.ts)
   title: string; // <title> de la página
   description: string; // meta description
@@ -29,11 +29,10 @@ export const rutas: Ruta[] = [
     destinoCompleto: "Aeropuerto Internacional Ezeiza",
     punto: { lat: -34.8222, lon: -58.5358 },
     km: 32,
-    minutos: 35,
     tarifaFijaId: "ezeiza",
     title: "Traslado a Ezeiza desde CABA y GBA",
     description:
-      "Traslado al Aeropuerto de Ezeiza desde CABA y Gran Buenos Aires. Auto 0 km para 4 pasajeros, peajes incluidos y espera sin cargo si se atrasa el vuelo.",
+      "Traslado a Ezeiza desde CABA y GBA en taxi con licencia. Cotizá ahora: auto 0 km para 4 pasajeros, peajes incluidos y espera sin cargo si se atrasa el vuelo.",
     intro: [
       "Te buscamos en tu casa o en la oficina y te dejamos en la terminal que corresponda a tu vuelo. Desde CABA tiene una tarifa de referencia con el peaje incluido; desde el resto del Gran Buenos Aires se calcula por kilómetro, también con peajes incluidos. Te confirmamos el precio por WhatsApp.",
       "Para vuelos internacionales conviene salir con tres horas de margen. Si salís temprano a la mañana, reservá el día anterior y te confirmamos por WhatsApp con el auto y la patente.",
@@ -51,6 +50,11 @@ export const rutas: Ruta[] = [
           "Seguimos el vuelo con el número que nos pasás al reservar. Si se atrasa, esperamos sin costo extra.",
       },
       {
+        pregunta: "¿Es lo mismo que un remis a Ezeiza?",
+        respuesta:
+          "Funciona igual: reservás con anticipación, sabés el precio aproximado antes de viajar y te buscamos en la puerta. La diferencia es que viajás en un taxi con licencia de la Ciudad de Buenos Aires, con seguro para pasajeros y chofer profesional.",
+      },
+      {
         pregunta: "¿Cuántas valijas entran?",
         respuesta:
           "Con 4 pasajeros entran hasta 3 valijas grandes y 4 de mano. Si llevan más, avisanos al reservar y sumamos otro auto si hace falta.",
@@ -63,12 +67,11 @@ export const rutas: Ruta[] = [
     destinoCompleto: "Aeroparque Jorge Newbery",
     punto: { lat: -34.5592, lon: -58.4156 },
     km: 7,
-    minutos: 20,
     sinDistancia: true,
     tarifaFijaId: "aeroparque",
     title: "Traslado a Aeroparque desde CABA y GBA",
     description:
-      "Traslado a Aeroparque Jorge Newbery desde CABA y Gran Buenos Aires. Cotizá al instante, puntualidad para vuelos de cabotaje y factura C.",
+      "Traslado a Aeroparque Jorge Newbery desde CABA y Gran Buenos Aires. Cotizá ahora, puntualidad para vuelos de cabotaje y factura C.",
     intro: [
       "Para vuelos de cabotaje y viajes de trabajo que salen temprano. Cotizás antes de viajar y te confirmamos el precio por WhatsApp.",
       "Si viajás seguido por trabajo, pedí factura C (es la única que emitimos) y reservá los viajes de ida y vuelta juntos.",
@@ -83,6 +86,11 @@ export const rutas: Ruta[] = [
         pregunta: "¿Hacen factura?",
         respuesta: "Hacemos solo factura C, no emitimos factura A. Pasanos los datos de facturación al reservar.",
       },
+      {
+        pregunta: "¿Es como pedir un remis a Aeroparque?",
+        respuesta:
+          "Sí, se reserva igual: con anticipación y con el precio aproximado antes de viajar. Viajás en un taxi con licencia de la Ciudad de Buenos Aires, con seguro para pasajeros y chofer profesional.",
+      },
     ],
   },
   {
@@ -93,14 +101,13 @@ export const rutas: Ruta[] = [
     traslado: "Traslado entre Ezeiza y Aeroparque",
     punto: { lat: -34.5592, lon: -58.4156 },
     km: 40,
-    minutos: 50,
     tarifaFijaId: "ezeiza",
     title: "Traslado entre Ezeiza y Aeroparque",
     description:
       "Traslado entre los aeropuertos de Ezeiza y Aeroparque para conexiones de vuelo. Auto exclusivo para hasta 4 pasajeros con valijas, $80.000 con peajes incluidos.",
     intro: [
       "Para conexiones entre un vuelo internacional y uno de cabotaje, o al revés. Te esperamos con el horario de tu vuelo y vamos directo al otro aeropuerto, sin esperar a otros pasajeros ni horarios de salida.",
-      "Son unos 40 km según el sentido: con tránsito normal, entre 40 minutos y una hora. El precio es por el auto, no por persona, así que viajan hasta 4 pasajeros con sus valijas por la misma tarifa.",
+      "Son unos 40 km según el sentido. El precio es por el auto, no por persona, así que viajan hasta 4 pasajeros con sus valijas por la misma tarifa.",
       "Si el primer vuelo se atrasa, seguimos el horario de llegada y la espera no se cobra.",
     ],
     faqs: [
@@ -112,7 +119,7 @@ export const rutas: Ruta[] = [
       {
         pregunta: "¿Cuánto tiempo dejo entre un vuelo y el otro?",
         respuesta:
-          "Sumá el tiempo de migraciones y equipaje en el aeropuerto de llegada, alrededor de una hora de viaje y el tiempo que pida tu aerolínea para el check-in en el otro aeropuerto. Si la conexión es justa, avisanos y salimos apenas tengas las valijas.",
+          "Sumá el tiempo de migraciones y equipaje en el aeropuerto de llegada, el viaje entre aeropuertos (depende mucho del tránsito) y el tiempo que pida tu aerolínea para el check-in en el otro aeropuerto. Si la conexión es justa, avisanos y salimos apenas tengas las valijas.",
       },
       {
         pregunta: "¿Qué pasa si el primer vuelo se atrasa?",
@@ -132,10 +139,9 @@ export const rutas: Ruta[] = [
     traslado: "Traslado al Aeropuerto de San Fernando",
     punto: { lat: -34.4532, lon: -58.5862 },
     km: 29,
-    minutos: 40,
     title: "Traslado al Aeropuerto de San Fernando",
     description:
-      "Traslado al Aeropuerto de San Fernando para vuelos privados, ejecutivos y chárter, desde CABA y Gran Buenos Aires. Cotizá al instante y reservá por WhatsApp.",
+      "Traslado al Aeropuerto de San Fernando para vuelos privados, ejecutivos y chárter, desde CABA y Gran Buenos Aires. Cotizá ahora y reservá por WhatsApp.",
     intro: [
       "El aeropuerto de San Fernando concentra la aviación ejecutiva y los vuelos privados de Buenos Aires. Te buscamos en tu casa, en el hotel o en la oficina y te dejamos en la terminal con el tiempo que pida tu vuelo.",
       "Desde el centro de CABA son unos 29 km por Panamericana y Avenida del Libertador. A la vuelta pasanos la hora estimada de llegada: si el vuelo se demora, la espera no se cobra.",
@@ -159,10 +165,9 @@ export const rutas: Ruta[] = [
     destinoCompleto: "Pilar, Buenos Aires",
     punto: { lat: -34.4587, lon: -58.9142 },
     km: 58,
-    minutos: 55,
     title: "Traslado a Pilar desde CABA y GBA",
     description:
-      "Traslado a Pilar, parques industriales y barrios cerrados desde CABA y Gran Buenos Aires. Peajes incluidos, factura C y reserva por WhatsApp.",
+      "Traslado a Pilar, parques industriales y barrios cerrados desde CABA y Gran Buenos Aires. Cotizá ahora: peajes incluidos y factura C.",
     intro: [
       "Por Panamericana, ramal Pilar: unos 58 km desde el centro de CABA. Viajamos a oficinas y parques industriales para reuniones o visitas a planta, y a barrios cerrados y countries.",
       "Si entrás a un barrio cerrado o a un parque industrial, pasanos al reservar el nombre y quién autoriza el ingreso, así no perdemos tiempo en la guardia.",
@@ -186,10 +191,9 @@ export const rutas: Ruta[] = [
     destinoCompleto: "Tigre, Buenos Aires",
     punto: { lat: -34.4255, lon: -58.5797 },
     km: 32,
-    minutos: 45,
     title: "Traslado a Tigre y Nordelta desde CABA",
     description:
-      "Traslado a Tigre, Nordelta y la Estación Fluvial desde CABA y Gran Buenos Aires. Hasta 4 pasajeros con equipaje, peajes incluidos.",
+      "Traslado a Tigre, Nordelta y la Estación Fluvial desde CABA y Gran Buenos Aires. Cotizá ahora: hasta 4 pasajeros con equipaje, peajes incluidos.",
     intro: [
       "Unos 32 km desde el centro de CABA. Te dejamos en la Estación Fluvial para tomar la lancha al Delta, en el Puerto de Frutos, en Nordelta o en cualquier barrio del partido de Tigre.",
       "Si vas a una isla del Delta con equipaje o provisiones, avisanos cuántos bultos llevan y coordinamos el horario con la salida de la lancha.",
@@ -213,10 +217,9 @@ export const rutas: Ruta[] = [
     destinoCompleto: "Luján, Buenos Aires",
     punto: { lat: -34.5631, lon: -59.1208 },
     km: 78,
-    minutos: 75,
     title: "Traslado a Luján desde CABA y GBA",
     description:
-      "Viaje a Luján y la Basílica desde CABA y Gran Buenos Aires, ida y vuelta en el día. Auto 0 km para 4 pasajeros, peajes incluidos.",
+      "Viaje a Luján y la Basílica desde CABA y Gran Buenos Aires, ida y vuelta en el día. Cotizá ahora: auto 0 km para 4 pasajeros, peajes incluidos.",
     intro: [
       "Por Acceso Oeste, unos 78 km desde el centro de CABA. Viajes a la Basílica, visitas familiares, trámites o trabajo en Luján y alrededores.",
       "Si querés ir y volver en el día, reservá los dos tramos juntos: te llevamos, te esperamos el tiempo que necesites y lo sumamos al precio.",
@@ -239,12 +242,11 @@ export const rutas: Ruta[] = [
     destinoCompleto: "Mar del Plata, Buenos Aires",
     punto: { lat: -38.0055, lon: -57.5426 },
     km: 417,
-    minutos: 270,
     title: "Traslado de Buenos Aires a Mar del Plata",
     description:
-      "Viaje de Buenos Aires a Mar del Plata puerta a puerta en auto 0 km para hasta 4 pasajeros. Cotizá el precio al instante y reservá por WhatsApp.",
+      "Viaje de Buenos Aires a Mar del Plata puerta a puerta en auto 0 km para hasta 4 pasajeros. Cotizá ahora y reservá por WhatsApp.",
     intro: [
-      "Puerta a puerta por Ruta 2, sin escalas en terminales ni horarios de micro. Son unas cuatro horas y media de viaje, con parada si la necesitás.",
+      "Puerta a puerta por Ruta 2, sin escalas en terminales ni horarios de micro. Son unos 417 km desde el centro de CABA, con parada si la necesitás.",
       "Sirve para viajes de trabajo, para llegar con todo el equipaje a la costa o para volver con la familia completa en un solo auto.",
     ],
     faqs: [
@@ -266,13 +268,12 @@ export const rutas: Ruta[] = [
     destinoCompleto: "La Plata, Buenos Aires",
     punto: { lat: -34.9214, lon: -57.9545 },
     km: 58,
-    minutos: 60,
     title: "Traslado a La Plata desde CABA y GBA",
     description:
-      "Traslado a La Plata desde CABA y Gran Buenos Aires para reuniones, trámites y viajes de trabajo. Cotizá al instante y reservá por WhatsApp.",
+      "Traslado a La Plata desde CABA y Gran Buenos Aires para reuniones, trámites y viajes de trabajo. Cotizá ahora y reservá por WhatsApp.",
     intro: [
       "Para reuniones, trámites en organismos provinciales o visitas a clientes. Te llevamos y, si hace falta, te esperamos para la vuelta.",
-      "Desde el centro de CABA son unos 58 km por la Autopista Buenos Aires–La Plata: con tránsito normal, alrededor de una hora. Te dejamos en la dirección exacta, ya sea un ministerio, tribunales, la universidad o un hospital.",
+      "Desde el centro de CABA son unos 58 km por la Autopista Buenos Aires–La Plata. Te dejamos en la dirección exacta, ya sea un ministerio, tribunales, la universidad o un hospital.",
     ],
     faqs: [
       {
@@ -302,12 +303,11 @@ export const rutas: Ruta[] = [
     destinoCompleto: "Rosario, Santa Fe",
     punto: { lat: -32.9442, lon: -60.6505 },
     km: 298,
-    minutos: 210,
     title: "Traslado de Buenos Aires a Rosario",
     description:
-      "Viaje de Buenos Aires a Rosario puerta a puerta para trabajo o familia. Auto 0 km para 4 pasajeros, precio al instante.",
+      "Viaje de Buenos Aires a Rosario puerta a puerta para trabajo o familia. Auto 0 km para 4 pasajeros. Cotizá ahora el precio.",
     intro: [
-      "Por autopista Buenos Aires–Rosario, unas tres horas y media puerta a puerta. Una opción cómoda para viajes de trabajo de ida y vuelta en el día.",
+      "Por autopista Buenos Aires–Rosario, puerta a puerta. Una opción cómoda para viajes de trabajo de ida y vuelta en el día.",
       "Son unos 300 km desde el centro de CABA. Te buscamos en tu casa, la oficina o el hotel y te dejamos en la dirección exacta en Rosario, sin pasar por terminales ni esperar horarios de micro.",
     ],
     faqs: [

@@ -30,7 +30,7 @@ export default function HomeIngles() {
         <Tarifas
           items={frecuentesEn}
           titulo="Airport fares"
-          nota="Reference prices to and from the City of Buenos Aires, tolls included, confirmed when you book."
+          nota="Starting prices from the City of Buenos Aires, tolls included, confirmed when you book."
         />
         <Chofer idioma="en" />
         <ViajesSeguros idioma="en" />

@@ -1,10 +1,12 @@
 // Distancia y recorrido por calle entre dos puntos.
 // Producción: OpenRouteService (definir ORS_API_KEY en Vercel, key gratuita en openrouteservice.org).
+// URL: api.heigit.org/openrouteservice (api.openrouteservice.org se dio de baja el 2026-11-24).
 // Sin key (desarrollo): usa el servidor demo de OSRM, que NO es apto para producción.
 
 import { NextRequest } from "next/server";
 
-export type Recorrido = { km: number; minutos: number; coords: [number, number][] };
+// Sin duración: el tiempo de viaje no se muestra (varía mucho con el tránsito).
+export type Recorrido = { km: number; coords: [number, number][] };
 
 function parsePunto(v: string | null) {
   if (!v) return null;
@@ -22,7 +24,7 @@ function simplificar(coords: [number, number][], max = 120) {
 }
 
 async function conORS(o: { lat: number; lon: number }, d: { lat: number; lon: number }, key: string) {
-  const res = await fetch("https://api.openrouteservice.org/v2/directions/driving-car/geojson", {
+  const res = await fetch("https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson", {
     method: "POST",
     headers: { Authorization: key, "Content-Type": "application/json" },
     // radiuses -1: busca la calle más cercana sin límite (aeropuertos, barrios cerrados, plazas).
@@ -34,7 +36,6 @@ async function conORS(o: { lat: number; lon: number }, d: { lat: number; lon: nu
   const f = data.features[0];
   return {
     km: f.properties.summary.distance / 1000,
-    minutos: f.properties.summary.duration / 60,
     coords: f.geometry.coordinates as [number, number][],
   };
 }
@@ -49,7 +50,7 @@ async function conOSRM(o: { lat: number; lon: number }, d: { lat: number; lon: n
   const data = await res.json();
   const r = data.routes?.[0];
   if (!r) throw new Error("sin ruta");
-  return { km: r.distance / 1000, minutos: r.duration / 60, coords: r.geometry.coordinates };
+  return { km: r.distance / 1000, coords: r.geometry.coordinates };
 }
 
 export async function GET(request: NextRequest) {
@@ -57,6 +58,7 @@ export async function GET(request: NextRequest) {
   const d = parsePunto(request.nextUrl.searchParams.get("d"));
   if (!o || !d) return Response.json({ error: "Faltan origen o destino" }, { status: 400 });
 
+  const errores: string[] = [];
   try {
     const key = process.env.ORS_API_KEY?.trim();
     let r: Recorrido;
@@ -68,6 +70,7 @@ export async function GET(request: NextRequest) {
       } catch (e) {
         // Si ORS falla (key inválida, cupo agotado, caída), seguimos con el respaldo.
         console.error("ORS falló, uso OSRM:", e instanceof Error ? e.message : e);
+        errores.push(e instanceof Error ? e.message : "ors error");
         proveedor = `osrm-demo (ors falló: ${e instanceof Error ? e.message : "error"})`;
         r = await conOSRM(o, d);
       }
@@ -76,17 +79,23 @@ export async function GET(request: NextRequest) {
     }
     const body: Recorrido = {
       km: Math.round(r.km * 10) / 10,
-      minutos: Math.round(r.minutos),
       coords: simplificar(r.coords),
     };
     return Response.json(body, {
       headers: {
         "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
         // Para verificar qué servicio respondió (ors en producción).
-        "X-Proveedor-Ruta": proveedor,
+        // Solo ASCII imprimible: un salto de línea (ej. HTML de error de ORS) invalida el header y tira la respuesta.
+        "X-Proveedor-Ruta": proveedor.replace(/[^\x20-\x7E]/g, " ").slice(0, 200),
       },
     });
-  } catch {
-    return Response.json({ error: "No pudimos calcular el recorrido" }, { status: 502 });
+  } catch (e) {
+    errores.push(e instanceof Error ? e.message : "error");
+    console.error("No se pudo calcular la ruta:", errores.join(" | "));
+    return Response.json(
+      { error: "No pudimos calcular el recorrido" },
+      // Header para diagnosticar desde afuera qué proveedor falló y por qué (no incluye la key).
+      { status: 502, headers: { "X-Error-Ruta": errores.join(" | ").replace(/[^\x20-\x7E]/g, "").slice(0, 300) } },
+    );
   }
 }

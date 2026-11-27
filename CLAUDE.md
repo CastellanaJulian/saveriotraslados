@@ -90,7 +90,7 @@ Etapas: Descubrimiento → Diseño (wireframes → alta fidelidad → prototipo 
 - Antes de tocar APIs de Next, leer la doc local en `node_modules/next/dist/docs/` (ver AGENTS.md).
 - Configuración editable en `src/config/` (tarifas, datos del sitio, páginas por destino). Valores marcados EJEMPLO.
 - Cotizador: `src/components/Cotizador.tsx` (cliente). APIs: `/api/lugares` (Photon) y `/api/ruta` (ORS con `ORS_API_KEY`, si no OSRM demo).
-- Distancias en producción: OpenRouteService con `ORS_API_KEY` cargada en Vercel (verificado: header `X-Proveedor-Ruta: ors`). Se pide `radiuses: [-1, -1]` porque puntos dentro de predios (Ezeiza) no tienen calle a menos de 350 m. Si ORS falla, respaldo automático a OSRM demo.
+- Distancias en producción: OpenRouteService con `ORS_API_KEY` cargada en Vercel (verificado: header `X-Proveedor-Ruta: ors`). **URL: `api.heigit.org/openrouteservice/v2/...`** (`api.openrouteservice.org` se dio de baja el 2026-11-24 y dejó el cotizador caído). Si falla todo, el 502 trae el header `X-Error-Ruta` con el motivo. Se pide `radiuses: [-1, -1]` porque puntos dentro de predios (Ezeiza) no tienen calle a menos de 350 m. Si ORS falla, respaldo automático a OSRM demo.
 - Favicon: taxi amarillo sobre negro (`src/app/icon.svg`); `apple-icon.tsx` lo convierte a PNG para iPhone.
 - Foto del chofer: `public/javier-castellana.jpg` (461×552; conviene una más grande si la hay).
 - Mapa del resultado: mapa real con MapLibre GL (libre) + teselas OpenFreeMap positron (OSM, sin key). Se importa dinámicamente solo al mostrar el resultado; debajo queda el recorrido en SVG como respaldo. El worker de MapLibre se copia a `public/maplibre/worker.mjs` en `postinstall` (`scripts/copiar-worker-mapa.mjs`, ignorado en git) porque Turbopack no lo resuelve; créditos OSM plegados en el botón "i".
@@ -111,9 +111,9 @@ Etapas: Descubrimiento → Diseño (wireframes → alta fidelidad → prototipo 
   - El cotizador no calcula solo: se elige origen y destino y se toca **"Ver precio"**.
   - Tarifas de referencia en una sección aparte ("Tarifas aproximadas"), no debajo del buscador.
   - WhatsApp del negocio: +54 9 11 5107-7099. **Temporalmente el sitio usa el de Julian (+54 9 11 5801-7970)** para medir consultas; volver al del negocio antes de cargar el Perfil de Google (mismo teléfono en todos lados).
-  - Tarifas reales: $1.500/km; Ezeiza ↔ CABA $80.000; Aeroparque ↔ CABA $30.000 (fijas solo si el otro extremo está dentro de CABA, polígono en `tarifas.ts`; desde el Gran Buenos Aires se cobra por km). Recargo nocturno y regreso en vacío: no se cobran (confirmado). El mínimo de $15.000 sigue de ejemplo.
+  - Tarifas reales: $1.500/km; Ezeiza ↔ CABA $80.000; Aeroparque ↔ CABA $30.000 (fijas solo si el otro extremo está dentro de CABA, polígono en `tarifas.ts`; desde el Gran Buenos Aires se cobra por km). Recargo nocturno y regreso en vacío: no se cobran (confirmado). **Mínimo de $20.000 por viaje** (Julian, 2026-11-27): no se suma, es `max(km × $1.500, $20.000)`. En dólares, el mismo mínimo llevado a km (US$14).
 - SEO: metadatos por página, JSON-LD (WebSite con nombre del sitio, LocalBusiness con logo/imagen/zonas/sameAs, TaxiService, FAQPage, BreadcrumbList), sitemap con fecha, robots, imagen OG general y una por destino (`traslados/[slug]/opengraph-image.tsx`), párrafo descriptivo bajo el h1, "Otros traslados" al pie de cada destino (enlaces internos), `GOOGLE_SITE_VERIFICATION` opcional. Perfiles oficiales van en `sitio.redes` (sameAs).
-- Páginas de destino (2026-11-15): Ezeiza, Aeroparque, **Ezeiza ↔ Aeroparque** ($80.000 fija, Julian; usa `origen` en rutas.ts para precargar los dos aeropuertos), Aeropuerto San Fernando, Pilar, Tigre, Luján, La Plata, Mar del Plata, Rosario (Julian confirmó que hace todas). km medidos con ORS desde el centro de CABA; minutos con margen de tránsito. `traslado` opcional en `rutas.ts` para títulos tipo "Traslado al Aeropuerto de San Fernando". San Fernando está en `otrosAeropuertos` (tarifas.ts): se cobra por km pero pide hora de vuelo.
+- Páginas de destino (2026-11-15): Ezeiza, Aeroparque, **Ezeiza ↔ Aeroparque** ($80.000 fija, Julian; usa `origen` en rutas.ts para precargar los dos aeropuertos), Aeropuerto San Fernando, Pilar, Tigre, Luján, La Plata, Mar del Plata, Rosario (Julian confirmó que hace todas). km medidos con ORS desde el centro de CABA. `traslado` opcional en `rutas.ts` para títulos tipo "Traslado al Aeropuerto de San Fernando". San Fernando está en `otrosAeropuertos` (tarifas.ts): se cobra por km pero pide hora de vuelo.
 - Sale desde Castelar, pero **no se publica** (Julian, 2026-11-15): sin página por zona de salida ni mención en el sitio. El precio siempre se calcula desde donde se busca al pasajero; el acercamiento no se cobra.
 - Carpeta `impresos/` (tarjeta y flyer) no es del sitio: no commitear sin preguntar.
 - Dirección del negocio: **no se publica**, es negocio con zona de servicio (Julian, 2026-11-15). En JSON-LD solo región; en el Perfil de Google, zona de servicio con dirección oculta.
@@ -153,15 +153,21 @@ Etapas: Descubrimiento → Diseño (wireframes → alta fidelidad → prototipo 
 
 ## Auditoría SEO (2026-11-16)
 - Sin horario en el JSON-LD del negocio (antes decía 24 h todos los días; no se publica). Monedas: ARS y USD; pago en efectivo en pesos o dólares.
-- Distancias medidas con ORS desde el centro de CABA: La Plata 58 km, Mar del Plata 417 km, Rosario 298 km. **Aeroparque sin distancia ni tiempo** (`sinDistancia` en rutas.ts; Julian: depende de dónde se busca al pasajero); en listas dice "Desde cualquier punto de CABA".
+- Distancias medidas con ORS desde el centro de CABA: La Plata 58 km, Mar del Plata 417 km, Rosario 298 km. **Aeroparque sin distancia** (`sinDistancia` en rutas.ts; Julian: depende de dónde se busca al pasajero); en listas dice "Saliendo de CABA".
 - Títulos de menos de 60 caracteres (con "| Saverio Traslados") y descripciones de menos de 160. Mar del Plata y Rosario: "Traslado de Buenos Aires a ..." (se sacó "auto particular").
 - La Plata y Rosario con más texto y preguntas propias. og:title descriptivo en home (es y en) y /tarifas. LocalBusiness con descripción en inglés en /en.
+
+## Cambios del 2026-11-27 (Julian)
+- **Nunca mostrar el tiempo de viaje** (varía mucho con el tránsito): ni en el cotizador, ni en páginas, listas, imágenes OG o textos. Se sacó `minutos` de `rutas.ts`, de `/api/ruta` y `formatoDuracion`.
+- **Precios de referencia = valor "desde", saliendo de CABA**: listas ("Saliendo de CABA · 32 km", "desde $80.000"), páginas de destino ("Desde" + nota), OG, JSON-LD y notas. El resultado del cotizador sigue siendo el precio aproximado del viaje buscado.
+- "Cotizá ahora" en las meta descriptions (lo que Google muestra bajo el título). Google no permite poner un botón en el resultado orgánico: el botón real va en el Perfil de Empresa (enlace de reservas/presupuesto a la web) cuando esté verificado.
+- **"remis"**: la gente busca "remis a Ezeiza". Se usa solo como comparación ("funciona como un remis", FAQ "¿Es lo mismo que un remis a Ezeiza?"), siempre aclarando que es taxi con licencia de CABA. Nunca decir que es un remis.
 
 ## Métricas
 - Vercel Analytics (`@vercel/analytics`, componente en `layout.tsx`): visitas por página, sin cookies. Hay que activarlo en Vercel → proyecto → Analytics. Eventos propios (Ver precio, Reservar) requieren plan Pro.
 
 ## Confirmado por Julian (2026-11-15, segunda tanda)
-- **Taxi con licencia de CABA** (no remis). Se puede usar "taxi" en el sitio; no usar "remis".
+- **Taxi con licencia de CABA** (no remis). Se puede usar "taxi" en el sitio; "remis" solo como comparación (ver 2026-11-27).
 - **Sin recargo nocturno y sin cobro de regreso en vacío** (quedan en 0 y 1 en `tarifas.ts`).
 - Confirmado: espera sin cargo si el vuelo se atrasa, y viajes de madrugada.
 

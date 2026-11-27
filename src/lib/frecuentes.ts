@@ -3,7 +3,7 @@ import { rutasEn, rutaEs, type RutaEn } from "@/config/rutas-en";
 import { tarifasFijas, usdDeTarifaFija } from "@/config/tarifas";
 import { sitio } from "@/config/sitio";
 import type { Frecuente } from "@/components/Cotizador";
-import { cotizar, formatoDuracion, formatoPrecio, formatoUSD, precioUSDPorKm } from "./cotizar";
+import { cotizar, formatoPrecio, formatoUSD, precioUSDPorKm } from "./cotizar";
 
 // Precio de referencia de una ruta (fijo, o calculado por km desde la zona base).
 export function precioReferencia(r: Ruta) {
@@ -18,8 +18,9 @@ export function aFrecuente(r: Ruta): Frecuente {
   return {
     lugar: { nombre: r.destinoCompleto, detalle: "", lat: r.punto.lat, lon: r.punto.lon },
     titulo: r.origen ? r.destino : nombre,
-    detalle: r.sinDistancia ? "Desde cualquier punto de CABA" : `${r.km} km · ${formatoDuracion(r.minutos)}`,
-    precio: fijo ? formatoPrecio(precio) : `desde ${formatoPrecio(precio)}`,
+    // Precio "desde", saliendo de CABA (Julian, 2026-11-27). Sin tiempo de viaje.
+    detalle: r.origen ? `Entre aeropuertos · ${r.km} km` : r.sinDistancia ? "Saliendo de CABA" : `Saliendo de CABA · ${r.km} km`,
+    precio: `desde ${formatoPrecio(precio)}`,
     slug: r.slug,
     href: `/traslados/${r.slug}`,
     icono: fijo ? "avion" : "ruta",
@@ -35,8 +36,8 @@ export function aFrecuenteEn(r: RutaEn): Frecuente {
   return {
     ...aFrecuente(es),
     titulo: r.destino,
-    detalle: `${es.sinDistancia ? "From anywhere in the city" : `${es.km} km · ${formatoDuracion(es.minutos)}`} · about ${formatoUSD(fijo ? usdDeTarifaFija(precio) : precioUSDPorKm(es.km))}`,
-    precio: fijo ? formatoPrecio(precio, "en") : `from ${formatoPrecio(precio, "en")}`,
+    detalle: `${es.origen ? `Between airports · ${es.km} km` : es.sinDistancia ? "From the city" : `From the city · ${es.km} km`} · about ${formatoUSD(fijo ? usdDeTarifaFija(precio) : precioUSDPorKm(es.km))}`,
+    precio: `from ${formatoPrecio(precio, "en")}`,
     slug: r.slug,
     href: `/en/${r.slug}`,
   };

@@ -7,7 +7,7 @@ import "../globals.css";
 
 // Versión en inglés (/en) para pasajeros que llegan del exterior. Layout raíz propio para tener lang="en".
 const description =
-  "Private airport transfers in Buenos Aires: Ezeiza (EZE) and Aeroparque (AEP). Get a price instantly, book on WhatsApp, pay in pesos or US dollars.";
+  "Private airport transfers in Buenos Aires: Ezeiza (EZE) and Aeroparque (AEP). Get a quote now, book on WhatsApp, pay in pesos or US dollars.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(sitio.url),

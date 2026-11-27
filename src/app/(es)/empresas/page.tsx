@@ -10,7 +10,7 @@ import { JsonLd, jsonLdFaq } from "@/lib/seo";
 
 const titulo = "Traslados para empresas en Buenos Aires";
 const descripcion =
-  "Traslados corporativos a Ezeiza, Aeroparque, hoteles, Terminal de Retiro y el interior. Reservás para tu equipo o tus visitas, con factura C.";
+  "Traslados corporativos a Ezeiza, Aeroparque, hoteles, Terminal de Retiro y el interior. Reservás para tu equipo o tus visitas, con factura C. Cotizá ahora.";
 
 export const metadata: Metadata = {
   title: titulo,
@@ -88,7 +88,7 @@ const faqs = [
   {
     pregunta: "¿Es un taxi o un remis?",
     respuesta:
-      "Es un taxi con licencia de la Ciudad de Buenos Aires y chofer profesional, que se reserva con anticipación.",
+      "Es un taxi con licencia de la Ciudad de Buenos Aires y chofer profesional, que se reserva con anticipación como un remis.",
   },
 ];
 
