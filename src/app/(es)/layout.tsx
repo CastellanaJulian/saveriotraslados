@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   },
   formatDetection: { telephone: false },
   applicationName: sitio.nombre,
+  // Deja que Google muestre imágenes grandes del sitio en los resultados.
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   // Search Console: si se verifica por etiqueta HTML, cargar el código en Vercel como GOOGLE_SITE_VERIFICATION.
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };

@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   },
   formatDetection: { telephone: false },
   applicationName: sitio.nombre,
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 

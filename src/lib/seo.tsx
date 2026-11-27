@@ -50,8 +50,10 @@ export function jsonLdNegocio(idioma: "es" | "en" = "es") {
         ? "Private airport transfers in Buenos Aires: Ezeiza (EZE) and Aeroparque (AEP). Licensed taxi, brand-new car for up to 4 passengers. Pay in pesos or US dollars."
         : "Traslados a Ezeiza, Aeroparque y viajes de media distancia desde CABA y Gran Buenos Aires, en auto 0 km para hasta 4 pasajeros.",
     url: sitio.url,
-    logo: `${sitio.url}/apple-icon`,
-    image: [`${sitio.url}/opengraph-image`, ...sitio.choferes.flatMap((c) => (c.foto ? [`${sitio.url}${c.foto}`] : []))],
+    // Logo cuadrado (192×192, múltiplo de 48 como pide Google) e imagen fija en /public:
+    // la URL de opengraph-image cambia con cada build (lleva un sufijo), por eso no se usa acá.
+    logo: `${sitio.url}/icon1.png`,
+    image: [`${sitio.url}/saverio-traslados.png`, ...sitio.choferes.flatMap((c) => (c.foto ? [`${sitio.url}${c.foto}`] : []))],
     ...(sitio.redes.length ? { sameAs: sitio.redes } : {}),
     telephone: sitio.telefonoLink,
     priceRange: "$$",
