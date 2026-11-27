@@ -4,6 +4,7 @@ import { rutas, tituloTraslado } from "@/config/rutas";
 import { rutasEn } from "@/config/rutas-en";
 import type { Idioma } from "@/lib/cotizar";
 import { linkWhatsApp } from "@/lib/whatsapp";
+import { IconoMarca } from "./Logo";
 
 // Teléfono en formato internacional para la versión en inglés: +54 9 11 5801-7970
 const telefonoInternacional = `+54 9 ${sitio.telefono}`;
@@ -22,14 +23,21 @@ const NAV = {
   ],
 };
 
-// Logo provisorio (texto). El logo real se diseña más adelante.
+// Logo: ícono del taxi en viaje + nombre (provisorio hasta tener el logo definitivo).
 export function Encabezado({ idioma }: { idioma: Idioma }) {
   const en = idioma === "en";
   return (
     <header className="bg-tinta text-white">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href={en ? "/en" : "/"} className="whitespace-nowrap text-[15px] font-extrabold tracking-tight sm:text-[17px]">
-          {sitio.nombre}
+        <Link
+          href={en ? "/en" : "/"}
+          aria-label={sitio.nombre}
+          className="flex items-center gap-2.5 whitespace-nowrap text-[15px] tracking-tight sm:text-[17px]"
+        >
+          <IconoMarca className="size-8 shrink-0 sm:size-9" />
+          <span>
+            <span className="font-extrabold">Saverio</span> <span className="font-normal text-white/70">Traslados</span>
+          </span>
         </Link>
         <nav className="flex items-center gap-6 text-sm">
           <ul className="hidden items-center gap-6 text-white/80 md:flex">
@@ -72,7 +80,10 @@ export function Pie({ idioma }: { idioma: Idioma }) {
     <footer className="mt-20 border-t border-linea bg-gris">
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 text-sm sm:grid-cols-3 sm:px-6">
         <div>
-          <p className="font-bold">{sitio.nombre}</p>
+          <p className="flex items-center gap-2 font-bold">
+            <IconoMarca className="size-6 shrink-0" />
+            {sitio.nombre}
+          </p>
           <p className="mt-1 text-apagado">{en ? "Buenos Aires, Argentina" : sitio.zonaCompleta}</p>
           <p className="mt-1">
             <a href={`tel:${sitio.telefonoLink}`}>{en ? telefonoInternacional : sitio.telefono}</a>
