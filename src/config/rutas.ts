@@ -30,19 +30,20 @@ export const rutas: Ruta[] = [
     punto: { lat: -34.8222, lon: -58.5358 },
     km: 32,
     tarifaFijaId: "ezeiza",
-    title: "Traslado a Ezeiza desde CABA y GBA",
+    // "transfer": así lo buscan muchos en Google (Search Console, 2026-11-27).
+    title: "Traslado y transfer a Ezeiza desde CABA",
     description:
-      "Traslado a Ezeiza desde CABA y GBA en taxi con licencia. Cotizá ahora: auto 0 km para 4 pasajeros, peajes incluidos y espera sin cargo si se atrasa el vuelo.",
+      "Traslado y transfer a Ezeiza desde CABA y GBA en taxi con licencia. Cotizá ahora: auto 0 km para 4 pasajeros, peajes incluidos y espera sin cargo.",
     intro: [
-      "Te buscamos en tu casa o en la oficina y te dejamos en la terminal que corresponda a tu vuelo. Desde CABA tiene una tarifa de referencia con el peaje incluido; desde el resto del Gran Buenos Aires se calcula por kilómetro, también con peajes incluidos. Te confirmamos el precio por WhatsApp.",
+      "Un transfer privado al aeropuerto: te buscamos en tu casa, el hotel o la oficina y te dejamos en la terminal que corresponda a tu vuelo. Desde CABA tiene una tarifa de referencia con el peaje incluido; desde el resto del Gran Buenos Aires se calcula por kilómetro, también con peajes incluidos. Te confirmamos el precio por WhatsApp.",
       "Para vuelos internacionales conviene salir con tres horas de margen. Si salís temprano a la mañana, reservá el día anterior y te confirmamos por WhatsApp con el auto y la patente.",
       "A la vuelta seguimos tu vuelo: si aterriza tarde, la espera no se cobra.",
     ],
     faqs: [
       {
-        pregunta: "¿Cuánto sale un traslado a Ezeiza?",
+        pregunta: "¿Cuánto sale un traslado o transfer a Ezeiza?",
         respuesta:
-          "Desde CABA tiene una tarifa de referencia con peaje incluido. Desde el Gran Buenos Aires se calcula por kilómetro, con peajes incluidos. El cotizador de esta página te muestra el valor aproximado y te lo confirmamos al reservar.",
+          "Desde $80.000 saliendo de CABA, con peaje incluido. Desde el Gran Buenos Aires se calcula por kilómetro, con peajes incluidos. Es por el auto, no por persona. El cotizador de esta página te muestra el valor aproximado y te lo confirmamos al reservar.",
       },
       {
         pregunta: "¿Qué pasa si mi vuelo se atrasa?",
@@ -69,14 +70,20 @@ export const rutas: Ruta[] = [
     km: 7,
     sinDistancia: true,
     tarifaFijaId: "aeroparque",
-    title: "Traslado a Aeroparque desde CABA y GBA",
+    // "transfer": las búsquedas que más aparecen son "precio transfer aeroparque" (Search Console, 2026-11-27).
+    title: "Traslado y transfer a Aeroparque",
     description:
-      "Traslado a Aeroparque Jorge Newbery desde CABA y Gran Buenos Aires. Cotizá ahora, puntualidad para vuelos de cabotaje y factura C.",
+      "Traslado y transfer a Aeroparque desde el centro, tu hotel o cualquier punto de CABA y GBA. Cotizá ahora el precio: peajes incluidos y factura C.",
     intro: [
-      "Para vuelos de cabotaje y viajes de trabajo que salen temprano. Cotizás antes de viajar y te confirmamos el precio por WhatsApp.",
+      "Transfer privado a Aeroparque para vuelos de cabotaje y viajes de trabajo que salen temprano. Te buscamos en tu casa, en el hotel o en la oficina; cotizás antes de viajar y te confirmamos el precio por WhatsApp.",
       "Si viajás seguido por trabajo, pedí factura C (es la única que emitimos) y reservá los viajes de ida y vuelta juntos.",
     ],
     faqs: [
+      {
+        pregunta: "¿Cuánto sale un transfer a Aeroparque?",
+        respuesta:
+          "Desde $30.000 saliendo de cualquier punto de CABA (el centro, un hotel o tu casa), con peajes incluidos. Desde el Gran Buenos Aires se calcula por kilómetro. Es por el auto: viajan hasta 4 pasajeros por el mismo precio. Te lo confirmamos por WhatsApp al reservar.",
+      },
       {
         pregunta: "¿Con cuánta anticipación tengo que reservar?",
         respuesta:

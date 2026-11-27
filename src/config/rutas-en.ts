@@ -25,7 +25,7 @@ export const rutasEn: RutaEn[] = [
     esSlug: "aeropuerto-ezeiza",
     titulo: "Ezeiza Airport transfer",
     destino: "Ezeiza Airport (EZE)",
-    title: "Ezeiza Airport Transfer to Buenos Aires City",
+    title: "Ezeiza Airport Transfer to Buenos Aires",
     description:
       "Private transfer between Ezeiza Airport (EZE) and Buenos Aires. Get a quote now: tolls included, up to 4 passengers, free waiting if your flight is late.",
     intro: [

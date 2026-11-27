@@ -163,6 +163,10 @@ Etapas: Descubrimiento → Diseño (wireframes → alta fidelidad → prototipo 
 - "Cotizá ahora" en las meta descriptions (lo que Google muestra bajo el título). Google no permite poner un botón en el resultado orgánico: el botón real va en el Perfil de Empresa (enlace de reservas/presupuesto a la web) cuando esté verificado.
 - **"remis"**: la gente busca "remis a Ezeiza". Se usa solo como comparación ("funciona como un remis", FAQ "¿Es lo mismo que un remis a Ezeiza?"), siempre aclarando que es taxi con licencia de CABA. Nunca decir que es un remis.
 
+## Search Console (al 2026-11-27, datos 15/11–25/11)
+- 8 clics y 113 impresiones; los clics vienen de búsquedas del nombre (home en posición 1–4). Destinos entre la posición 7 (Mar del Plata, Luján) y la 41 (Aeroparque). 16 de 17 páginas indexadas (falta /en).
+- La gente busca **"transfer"** ("precio transfer aeroparque", "transfer hotel aeroparque"): Ezeiza y Aeroparque usan "traslado y transfer" en título, descripción, intro y FAQ de precio.
+
 ## Métricas
 - Vercel Analytics (`@vercel/analytics`, componente en `layout.tsx`): visitas por página, sin cookies. Hay que activarlo en Vercel → proyecto → Analytics. Eventos propios (Ver precio, Reservar) requieren plan Pro.
 
@@ -172,7 +176,7 @@ Etapas: Descubrimiento → Diseño (wireframes → alta fidelidad → prototipo 
 - Confirmado: espera sin cargo si el vuelo se atrasa, y viajes de madrugada.
 
 ## Perfil de Empresa de Google
-- Creado el 2026-11-15 con el mail personal de Julian, como "Empresa de servicios" con dirección en Castelar (oculta, zona de servicio). Estado: **en verificación**.
+- Creado el 2026-11-15 con el mail personal de Julian, como "Empresa de servicios" con dirección en Castelar (oculta, zona de servicio). Estado: **verificado** (visto el 2026-11-27), con más de 10 opiniones desde el 26/11, todavía sin responder y sin fotos.
 - Teléfono cargado = el del sitio (hoy el de Julian, temporal). Si se cambia, cambiar sitio y perfil juntos.
 - Pendiente: fotos reales (auto, interior, baúl, Javier), logo, sumar al papá como propietario, pedir reseñas. Flyer solo como publicación, no como foto. Crédito de Google Ads: omitido por ahora.
 
