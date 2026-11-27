@@ -53,5 +53,26 @@ export const sitio = {
   // datos estructurados (sameAs) para que Google relacione todo con el mismo negocio.
   redes: [] as string[],
   // Reseñas reales de Google. Vacío = la sección no se muestra. Nunca inventar reseñas.
-  resenas: [] as { texto: string; autor: string; fecha: string }[],
+  // Copiadas textuales del Perfil de Empresa (2026-11-27, todas 5 estrellas), con nombre e inicial
+  // del apellido. Solo opiniones con texto, sin familiares. Julian aprobó mostrarlas.
+  resenas: [
+    {
+      texto: "Viaje con Javier en varias oportunidades, el auto impecable, súper amable y puntual",
+      autor: "Florencia G.",
+      fecha: "noviembre 2026",
+    },
+    {
+      texto: "Muy bien el viaje llegue a tiempo y muy amable el conductor",
+      autor: "Marcela D.",
+      fecha: "noviembre 2026",
+    },
+    { texto: "Muy buen trato el auto impecable", autor: "Guillermo C.", fecha: "noviembre 2026" },
+    {
+      texto: "Muy buena atención por parte del chofer fue un excelente servicio",
+      autor: "Emiliano C.",
+      fecha: "noviembre 2026",
+    },
+    { texto: "Muy buen servicio y atención. Super recomendable.", autor: "Antonio S.", fecha: "noviembre 2026" },
+    { texto: "Excelente servicio, super recomendable.", autor: "Paula P.", fecha: "noviembre 2026" },
+  ] as { texto: string; autor: string; fecha: string }[],
 } as const;

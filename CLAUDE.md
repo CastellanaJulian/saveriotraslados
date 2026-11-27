@@ -121,7 +121,7 @@ Etapas: Descubrimiento → Diseño (wireframes → alta fidelidad → prototipo 
 - Header (2026-11-15): logo, links Ezeiza / Aeroparque / Tarifas (desde md) y píldora blanca "WhatsApp" + teléfono (en celu solo "WhatsApp").
 - Choferes: foto, nombre, auto y link "Escribir por WhatsApp". Sin chips de condiciones (Julian: repetían info). Se eliminó `sitio.condiciones`.
 - Animación al bajar: clase `.aparecer` (CSS scroll-driven, sin JS; respeta "reducir movimiento").
-- Reseñas: `sitio.resenas` vacío = no se muestra la sección. Nunca inventar reseñas.
+- Reseñas: `sitio.resenas` vacío = no se muestra la sección. Nunca inventar reseñas. Desde el 2026-11-27 muestra 6 opiniones reales de Google (Julian aprobó): texto tal cual, nombre e inicial del apellido, solo las que tienen texto y sin familiares. Sección "Opiniones en Google" en home, empresas y destinos. Sin AggregateRating en JSON-LD (Google no acepta estrellas de reseñas propias del negocio).
 
 ## Página /empresas (2026-11-15)
 - Enfocada en traslados corporativos a aeropuertos, hoteles, Terminal de Retiro e interior (pedido de Julian). Reservás vos y viaja otra persona; solo factura C. Sin "cuenta corriente" (no confirmado).

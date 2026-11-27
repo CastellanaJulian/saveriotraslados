@@ -62,15 +62,20 @@ export function Chofer({ idioma = "es" }: { idioma?: Idioma }) {
 export function Resenas() {
   if (!sitio.resenas.length) return null;
   return (
-    <section aria-label="Reseñas de pasajeros" className="aparecer grid gap-3 sm:grid-cols-2">
-      {sitio.resenas.map((r) => (
-        <figure key={r.autor + r.fecha} className="rounded-2xl border border-linea p-5">
-          <blockquote className="text-[15px] leading-relaxed">{r.texto}</blockquote>
-          <figcaption className="mt-2 text-sm text-apagado">
-            {r.autor} · Google · {r.fecha}
-          </figcaption>
-        </figure>
-      ))}
+    <section aria-labelledby="opiniones" className="aparecer">
+      <h2 id="opiniones" className="text-2xl font-extrabold tracking-tight">
+        Opiniones en Google
+      </h2>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {sitio.resenas.map((r) => (
+          <figure key={r.autor + r.texto} className="rounded-2xl border border-linea p-5">
+            <blockquote className="text-[15px] leading-relaxed">{r.texto}</blockquote>
+            <figcaption className="mt-2 text-sm text-apagado">
+              {r.autor} · {r.fecha}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
   );
 }
