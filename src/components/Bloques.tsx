@@ -129,9 +129,12 @@ export function Tarifas({
           <li key={f.slug} className="aparecer">
             <Link href={f.href} className="flex items-center gap-4 py-4 hover:bg-gris">
               <span className="flex-1">
+                {/* Los " · " ocultos separan los datos en el texto que lee Google (si no, quedan pegados en el snippet). */}
                 <span className="block text-[17px] font-medium">{f.titulo}</span>
+                <span className="sr-only"> · </span>
                 <span className="block text-sm text-apagado">{f.detalle}</span>
               </span>
+              <span className="sr-only"> · </span>
               <span className="text-[17px] font-bold">{f.precio}</span>
             </Link>
           </li>

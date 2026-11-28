@@ -3,12 +3,24 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { sitio } from "@/config/sitio";
 
-// Imagen al compartir (WhatsApp, redes) y miniatura en Google (2026-11-27).
-// Google recorta un cuadrado del centro y lo achica a ~180 px: por eso el taxi y el título van
-// centrados, grandes y en negro sobre amarillo. Lo importante tiene que entrar en el centro (630×630).
+// Imagen al compartir (WhatsApp, redes) y miniatura en Google (2026-11-27/28).
+// Google NO recorta la imagen ancha: la achica entera dentro de un cuadrado de ~180 px, así que
+// la letra tiene que ser enorme y ocupar todo el ancho. Para Google hay además una versión
+// cuadrada (formato "cuadrado") que va en el JSON-LD.
 export const tamanoOg = { width: 1200, height: 630 };
 
-export async function imagenOg({ titulo, linea }: { titulo: string; linea?: string }) {
+// Textos de la imagen de la home (los usa también la versión cuadrada).
+export const ogInicio = { titulo: "Traslados a Ezeiza y Aeroparque", linea: "Cotizá ahora · CABA y Gran Buenos Aires" };
+
+export async function imagenOg({
+  titulo,
+  linea,
+  formato = "ancho",
+}: {
+  titulo: string;
+  linea?: string;
+  formato?: "ancho" | "cuadrado";
+}) {
   const [fuente, icono] = await Promise.all([
     readFile(join(process.cwd(), "src/assets/Geist-ExtraBold.ttf")),
     readFile(join(process.cwd(), "src/app/icon.svg")),
@@ -16,8 +28,12 @@ export async function imagenOg({ titulo, linea }: { titulo: string; linea?: stri
   // Recorta el ícono al auto (sin el cuadrado amarillo, que coincide con el fondo) para que se vea grande.
   const soloAuto = icono.toString().replace('viewBox="0 0 48 48"', 'viewBox="1.5 9 45 29"');
   const taxi = `data:image/svg+xml;base64,${Buffer.from(soloAuto).toString("base64")}`;
-  // Todo el texto en una columna de 600 px: entra en el recorte cuadrado de Google.
-  const ancho = 600;
+
+  const cuadrado = formato === "cuadrado";
+  const m = cuadrado
+    ? { alto: 1200, taxi: 520, titulo: titulo.length > 32 ? 104 : 124, linea: 50, barra: 120, marca: 60 }
+    : { alto: 630, taxi: 250, titulo: titulo.length > 32 ? 82 : 100, linea: 42, barra: 64, marca: 32 };
+
   return new ImageResponse(
     (
       <div
@@ -38,17 +54,23 @@ export async function imagenOg({ titulo, linea }: { titulo: string; linea?: stri
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            padding: "0 60px",
+            padding: "0 50px",
           }}
         >
-          <img src={taxi} width={248} height={160} alt="" style={{ marginBottom: 18 }} />
+          <img
+            src={taxi}
+            width={m.taxi}
+            height={Math.round((m.taxi * 29) / 45)}
+            alt=""
+            style={{ marginBottom: cuadrado ? 40 : 16 }}
+          />
           <div
             style={{
-              fontSize: titulo.length > 24 ? 64 : 78,
-              lineHeight: 1,
-              letterSpacing: "-0.045em",
+              fontSize: m.titulo,
+              lineHeight: 0.98,
+              letterSpacing: "-0.05em",
               textAlign: "center",
-              width: ancho,
+              width: 1100,
               justifyContent: "center",
               display: "flex",
             }}
@@ -58,12 +80,12 @@ export async function imagenOg({ titulo, linea }: { titulo: string; linea?: stri
           {linea && (
             <div
               style={{
-                fontSize: 32,
+                fontSize: m.linea,
                 lineHeight: 1.15,
-                marginTop: 18,
-                letterSpacing: "-0.02em",
+                marginTop: cuadrado ? 32 : 16,
+                letterSpacing: "-0.03em",
                 textAlign: "center",
-                width: ancho,
+                width: 1100,
                 justifyContent: "center",
                 display: "flex",
               }}
@@ -74,20 +96,20 @@ export async function imagenOg({ titulo, linea }: { titulo: string; linea?: stri
         </div>
         <div
           style={{
-            height: 10,
+            height: cuadrado ? 16 : 10,
             display: "flex",
-            background: "repeating-linear-gradient(90deg,#111 0 30px,#FFC700 30px 60px)",
+            background: `repeating-linear-gradient(90deg,#111 0 ${cuadrado ? 48 : 30}px,#FFC700 ${cuadrado ? 48 : 30}px ${cuadrado ? 96 : 60}px)`,
           }}
         />
         <div
           style={{
-            height: 74,
+            height: m.barra,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             background: "#111",
             color: "#FFC700",
-            fontSize: 34,
+            fontSize: m.marca,
             letterSpacing: "-0.02em",
           }}
         >
@@ -95,6 +117,6 @@ export async function imagenOg({ titulo, linea }: { titulo: string; linea?: stri
         </div>
       </div>
     ),
-    { ...tamanoOg, fonts: [{ name: "Geist", data: fuente, weight: 800, style: "normal" }] },
+    { width: 1200, height: m.alto, fonts: [{ name: "Geist", data: fuente, weight: 800, style: "normal" }] },
   );
 }

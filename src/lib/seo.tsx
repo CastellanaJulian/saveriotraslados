@@ -53,7 +53,7 @@ export function jsonLdNegocio(idioma: "es" | "en" = "es") {
     // Logo cuadrado (192×192, múltiplo de 48 como pide Google) e imagen fija en /public:
     // la URL de opengraph-image cambia con cada build (lleva un sufijo), por eso no se usa acá.
     logo: `${sitio.url}/icon1.png`,
-    image: [`${sitio.url}/saverio-traslados.png`, ...sitio.choferes.flatMap((c) => (c.foto ? [`${sitio.url}${c.foto}`] : []))],
+    image: [`${sitio.url}/saverio-traslados-cuadrada.png`, `${sitio.url}/saverio-traslados.png`, ...sitio.choferes.flatMap((c) => (c.foto ? [`${sitio.url}${c.foto}`] : []))],
     ...(sitio.redes.length ? { sameAs: sitio.redes } : {}),
     telephone: sitio.telefonoLink,
     priceRange: "$$",
