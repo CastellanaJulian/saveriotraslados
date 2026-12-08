@@ -73,12 +73,22 @@ export default async function PaginaRutaEn({ params }: PageProps<"/en/[slug]">) 
 
       <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-10 px-4 pt-8 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-16">
         <div>
-          <nav aria-label="Breadcrumb" className="text-sm text-apagado">
-            <Link href="/en" className="hover:underline">
-              Home
-            </Link>{" "}
-            / {r.titulo}
-          </nav>
+          <div className="flex items-baseline justify-between gap-4 text-sm text-apagado">
+            <nav aria-label="Breadcrumb">
+              <Link href="/en" className="hover:underline">
+                Home
+              </Link>{" "}
+              / {r.titulo}
+            </nav>
+            <Link
+              href={`/traslados/${r.esSlug}`}
+              hrefLang="es-AR"
+              lang="es"
+              className="shrink-0 underline underline-offset-4 hover:text-tinta"
+            >
+              Español
+            </Link>
+          </div>
           <h1 className="mt-2 text-[2.2rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-[3.4rem]">
             {r.titulo}
           </h1>

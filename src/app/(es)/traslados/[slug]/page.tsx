@@ -41,6 +41,7 @@ export default async function PaginaRuta({ params }: PageProps<"/traslados/[slug
 
   const { precio } = precioReferencia(r);
   const url = `${sitio.url}/traslados/${r.slug}`;
+  const versionEn = rutaEnDe(r.slug);
 
   return (
     <>
@@ -76,12 +77,25 @@ export default async function PaginaRuta({ params }: PageProps<"/traslados/[slug
 
       <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-10 px-4 pt-8 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-16">
         <div>
-          <nav aria-label="Ruta de navegación" className="text-sm text-apagado">
-            <Link href="/" className="hover:underline">
-              Inicio
-            </Link>{" "}
-            / {tituloTraslado(r)}
-          </nav>
+          <div className="flex items-baseline justify-between gap-4 text-sm text-apagado">
+            <nav aria-label="Ruta de navegación">
+              <Link href="/" className="hover:underline">
+                Inicio
+              </Link>{" "}
+              / {tituloTraslado(r)}
+            </nav>
+            {/* Enlace visible a la versión en inglés: ayuda a que Google descubra e indexe /en. */}
+            {versionEn && (
+              <Link
+                href={`/en/${versionEn.slug}`}
+                hrefLang="en"
+                lang="en"
+                className="shrink-0 underline underline-offset-4 hover:text-tinta"
+              >
+                English
+              </Link>
+            )}
+          </div>
           <h1 className="mt-2 text-[2.2rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-[3.4rem]">
             {tituloTraslado(r)}
           </h1>

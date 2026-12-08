@@ -178,7 +178,7 @@ Etapas: Descubrimiento → Diseño (wireframes → alta fidelidad → prototipo 
 - Confirmado: espera sin cargo si el vuelo se atrasa, y viajes de madrugada.
 
 ## Perfil de Empresa de Google
-- Creado el 2026-11-15 con el mail personal de Julian, como "Empresa de servicios" con dirección en Castelar (oculta, zona de servicio). Estado: **verificado** (visto el 2026-11-27), con más de 10 opiniones desde el 26/11, todavía sin responder y sin fotos.
+- Creado el 2026-11-15 con el mail personal de Julian, como "Empresa de servicios" con dirección en Castelar (oculta, zona de servicio). Estado: **verificación incompleta** (2026-12-08, captura de Julian: "Google necesita información adicional para verificar… Tus ediciones serán visibles una vez que completes la verificación"; el 2026-11-27 se había anotado como verificado). La ficha aparece en Maps, pero los cambios que se hagan no se publican hasta verificar. Con más de 10 opiniones desde el 26/11, todavía sin responder y sin fotos.
 - Teléfono cargado = el del sitio (hoy el de Julian, temporal). Si se cambia, cambiar sitio y perfil juntos.
 - Pendiente: fotos reales (auto, interior, baúl, Javier), logo, sumar al papá como propietario, pedir reseñas. Flyer solo como publicación, no como foto. Crédito de Google Ads: omitido por ahora.
 
