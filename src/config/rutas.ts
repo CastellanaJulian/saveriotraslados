@@ -109,19 +109,25 @@ export const rutas: Ruta[] = [
     punto: { lat: -34.5592, lon: -58.4156 },
     km: 40,
     tarifaFijaId: "ezeiza",
-    title: "Traslado entre Ezeiza y Aeroparque",
+    // "taxi", "cuánto sale" y "distancia": así lo buscan en Google (Search Console, 2026-12-22, posición 9–10).
+    title: "Taxi y traslado de Ezeiza a Aeroparque",
     description:
-      "Traslado entre los aeropuertos de Ezeiza y Aeroparque para conexiones de vuelo. Auto exclusivo para hasta 4 pasajeros con valijas, $80.000 con peajes incluidos.",
+      "¿Cuánto sale un taxi de Ezeiza a Aeroparque? Desde $80.000 con peajes incluidos, en los dos sentidos y para hasta 4 pasajeros. Son unos 40 km. Cotizá ahora.",
     intro: [
-      "Para conexiones entre un vuelo internacional y uno de cabotaje, o al revés. Te esperamos con el horario de tu vuelo y vamos directo al otro aeropuerto, sin esperar a otros pasajeros ni horarios de salida.",
-      "Son unos 40 km según el sentido. El precio es por el auto, no por persona, así que viajan hasta 4 pasajeros con sus valijas por la misma tarifa.",
+      "Para conexiones entre un vuelo internacional y uno de cabotaje, o al revés. Viajás en un taxi con licencia de la Ciudad de Buenos Aires: te esperamos con el horario de tu vuelo y vamos directo al otro aeropuerto, sin esperar a otros pasajeros ni horarios de salida.",
+      "La distancia entre Ezeiza y Aeroparque es de unos 40 km, según el sentido. El taxi de Ezeiza a Aeroparque sale lo mismo que de Aeroparque a Ezeiza: desde $80.000 con peajes incluidos. Es por el auto, no por persona, así que viajan hasta 4 pasajeros con sus valijas por la misma tarifa.",
       "Si el primer vuelo se atrasa, seguimos el horario de llegada y la espera no se cobra.",
     ],
     faqs: [
       {
-        pregunta: "¿Cuánto sale el traslado entre Ezeiza y Aeroparque?",
+        pregunta: "¿Cuánto sale un taxi de Ezeiza a Aeroparque?",
         respuesta:
-          "$80.000 con peajes incluidos, en cualquier sentido y a cualquier hora. Es por el auto: viajan hasta 4 pasajeros por el mismo precio. Te lo confirmamos por WhatsApp al reservar.",
+          "Desde $80.000 con peajes incluidos, en cualquier sentido y a cualquier hora: de Aeroparque a Ezeiza sale lo mismo. Es por el auto: viajan hasta 4 pasajeros por el mismo precio. Te lo confirmamos por WhatsApp al reservar.",
+      },
+      {
+        pregunta: "¿Qué distancia hay entre Ezeiza y Aeroparque?",
+        respuesta:
+          "Unos 40 km, según el sentido y el recorrido. El precio no se calcula por kilómetro: es la misma tarifa de referencia entre los dos aeropuertos, con peajes incluidos.",
       },
       {
         pregunta: "¿Cuánto tiempo dejo entre un vuelo y el otro?",
