@@ -112,7 +112,7 @@ Etapas: Descubrimiento → Diseño (wireframes → alta fidelidad → prototipo 
   - El precio siempre es **aproximado, sujeto a confirmación**. Nunca decir "precio cerrado".
   - El cotizador no calcula solo: se elige origen y destino y se toca **"Ver precio"**.
   - Tarifas de referencia en una sección aparte ("Tarifas aproximadas"), no debajo del buscador.
-  - WhatsApp del negocio: +54 9 11 5107-7099. **Temporalmente el sitio usa el de Julian (+54 9 11 5801-7970)** para medir consultas; volver al del negocio antes de cargar el Perfil de Google (mismo teléfono en todos lados).
+  - WhatsApp del negocio: +54 9 11 5107-7099. **El sitio lo usa desde el 2026-12-22** (antes, temporalmente, el de Julian). El Perfil de Google tiene que tener el mismo teléfono.
   - Tarifas reales: $1.500/km; Ezeiza ↔ CABA $80.000; Aeroparque ↔ CABA $30.000 (fijas solo si el otro extremo está dentro de CABA, polígono en `tarifas.ts`; desde el Gran Buenos Aires se cobra por km). Recargo nocturno y regreso en vacío: no se cobran (confirmado). **Mínimo de $20.000 por viaje** (Julian, 2026-11-27): no se suma, es `max(km × $1.500, $20.000)`. En dólares, el mismo mínimo llevado a km (US$14).
 - SEO: metadatos por página, JSON-LD (WebSite con nombre del sitio, LocalBusiness con logo/imagen/zonas/sameAs, TaxiService, FAQPage, BreadcrumbList), sitemap con fecha, robots, imagen OG general y una por destino (`traslados/[slug]/opengraph-image.tsx`), párrafo descriptivo bajo el h1, "Otros traslados" al pie de cada destino (enlaces internos), `GOOGLE_SITE_VERIFICATION` opcional. Perfiles oficiales van en `sitio.redes` (sameAs).
 - Páginas de destino (2026-11-15): Ezeiza, Aeroparque, **Ezeiza ↔ Aeroparque** ($80.000 fija, Julian; usa `origen` en rutas.ts para precargar los dos aeropuertos), Aeropuerto San Fernando, Pilar, Tigre, Luján, La Plata, Mar del Plata, Rosario (Julian confirmó que hace todas). km medidos con ORS desde el centro de CABA. `traslado` opcional en `rutas.ts` para títulos tipo "Traslado al Aeropuerto de San Fernando". San Fernando está en `otrosAeropuertos` (tarifas.ts): se cobra por km pero pide hora de vuelo.
@@ -179,7 +179,7 @@ Etapas: Descubrimiento → Diseño (wireframes → alta fidelidad → prototipo 
 
 ## Perfil de Empresa de Google
 - Creado el 2026-11-15 con el mail personal de Julian, como "Empresa de servicios" con dirección en Castelar (oculta, zona de servicio). Estado: **verificación incompleta** (2026-12-08, captura de Julian: "Google necesita información adicional para verificar… Tus ediciones serán visibles una vez que completes la verificación"; el 2026-11-27 se había anotado como verificado). La ficha aparece en Maps, pero los cambios que se hagan no se publican hasta verificar. Con más de 10 opiniones desde el 26/11, todavía sin responder y sin fotos.
-- Teléfono cargado = el del sitio (hoy el de Julian, temporal). Si se cambia, cambiar sitio y perfil juntos.
+- Teléfono: el sitio pasó al del negocio (11 5107-7099) el 2026-12-22; el perfil tenía cargado el de Julian. Tienen que coincidir (NAP).
 - Pendiente: fotos reales (auto, interior, baúl, Javier), logo, sumar al papá como propietario, pedir reseñas. Flyer solo como publicación, no como foto. Crédito de Google Ads: omitido por ahora.
 
 ## Preguntas abiertas

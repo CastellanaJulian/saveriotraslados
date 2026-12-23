@@ -6,7 +6,7 @@ import type { Idioma } from "@/lib/cotizar";
 import { linkWhatsApp } from "@/lib/whatsapp";
 import { IconoMarca } from "./Logo";
 
-// Teléfono en formato internacional para la versión en inglés: +54 9 11 5801-7970
+// Teléfono en formato internacional para la versión en inglés: +54 9 11 5107-7099
 const telefonoInternacional = `+54 9 ${sitio.telefono}`;
 
 const NAV = {
